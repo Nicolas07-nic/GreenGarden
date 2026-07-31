@@ -1,0 +1,49 @@
+header {
+  background-color: #2e7d32;
+  padding: 20px;
+}
+
+nav {
+  display: flex; 
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.logo h1 {
+  color: white;
+}
+
+ul {
+  display: flex;
+  list-style: none;
+  gap: 50px;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.logo a {
+  text-decoration: none;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 32px;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+a:hover {
+  color: red;
+}
+
+a {
+  font-size: 20px;
+}
