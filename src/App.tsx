@@ -5,6 +5,7 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import Header from './components/Header/Header'
 import Hero from './components/Hero/Hero' 
+import Categories from './components/Categories/Categories'
 
 
 function App() {
@@ -14,6 +15,8 @@ function App() {
     <>
       <Header />
       <Hero />
+      <Categories />
+      
       
       <section id="center">
         <div className="hero">
