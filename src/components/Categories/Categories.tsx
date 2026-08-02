@@ -1,28 +1,24 @@
 import "./Categories.css";
-import { categories } from '../../data/categories';
-
-
+import { categories } from "../../data/categories";
+import { categoryContent } from "../../data/categoryContent";
+import CategoryCard from "./CategoryCard";
 
 function Categories() {
-  const title = "Shop by Category";
-  const subtitle = "Find the perfect plants for every room.";
-
   return (
     <section className="categories">
       <div className="container">
-        <h2>{title}</h2>
-        <p>{subtitle}</p>
+        <h2>{categoryContent.title}</h2>
+
+        <p>{categoryContent.subtitle}</p>
 
         <div className="categories-grid">
           {categories.map((category) => (
-            <div className="category-card" key={category.id}>
-              <div className="category-icon">
-              {category.icon}
-             </div>
-
-              <h3>{category.title}</h3>
-              <p>{category.products} products</p>
-            </div>
+            <CategoryCard
+              key={category.id}
+              icon={category.icon}
+              title={category.title}
+              products={category.products}
+            />
           ))}
         </div>
       </div>
