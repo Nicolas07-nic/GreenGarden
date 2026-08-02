@@ -18,6 +18,10 @@
   object-fit: cover;
 }
 
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
 .product-content {
   padding: 20px;
 }
@@ -38,20 +42,25 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 20px;
+  gap: 10px;
 }
 
 .product-footer strong {
   color: #2e7d32;
-  font-size: 24px;
+  font-size: 26px;
+  font-weight: 700;
 }
 
 .product-footer span {
   color: #f9a825;
   font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 .add-button {
-  width: 100%;
+  display: inline-block;
+  width: auto;
   margin-top: 20px;
   padding: 14px;
   border: none;

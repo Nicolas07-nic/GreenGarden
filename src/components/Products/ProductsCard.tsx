@@ -31,14 +31,13 @@ function ProductsCard({
         <h3>{name}</h3>
 
         <div className="product-footer">
-          <strong>${price}</strong>
-
+          <strong>{price} DKK</strong>
           <span>⭐ {rating}</span>
-
-          <button className="add-button">
-            Add to Cart
-          </button>
         </div>
+
+        <button className="add-button">
+          Add to Cart
+        </button>
       </div>
     </div>
   );
