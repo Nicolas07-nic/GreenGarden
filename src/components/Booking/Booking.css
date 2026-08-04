@@ -1,0 +1,178 @@
+.booking {
+  padding: 100px 0;
+  background: #f8faf8;
+}
+
+.booking .container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.booking h2 {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 20px;
+}
+
+.booking-subtitle {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.booking-form {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.15);
+}
+
+.booking-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #2e7d32;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.booking-btn:hover {
+  background: #256628;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);
+}
+
+.booking-btn:active {
+  transform: translateY(0);
+}
+
+.error {
+  display: block;
+  margin-top: 8px;
+  color: #e53935;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 16px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 768px) {
+  .booking {
+    padding: 80px 0;
+  }
+
+  .booking h2 {
+    font-size: 34px;
+  }
+
+  .booking-subtitle {
+    font-size: 16px;
+  }
+
+  .booking-form {
+    padding: 30px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+  .booking {
+    padding: 60px 0;
+  }
+
+  .booking h2 {
+    font-size: 28px;
+  }
+
+  .booking-subtitle {
+    font-size: 15px;
+    margin-bottom: 35px;
+  }
+
+  .booking-form {
+    padding: 20px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .booking-btn {
+    font-size: 16px;
+    padding: 16px;
+  }
+}

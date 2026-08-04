@@ -1,20 +1,18 @@
 import "./App.css";
 
-import Header from "./components/Header/Header";
-import Hero from "./components/Hero/Hero";
-import Categories from "./components/Categories/Categories";
-import Products from "./components/Products/Products";
-import Reviews from "./components/Reviews/Reviews";
+import { Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 
 function App() {
   return (
-    <>
-      <Header />
-      <Hero />
-      <Categories />
-      <Products />
-      <Reviews />
-    </>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+    </Routes>
   );
 }
 
