@@ -4,7 +4,14 @@ import prisma from "../prismaClient.js";
 
 export const getProducts = async (req, res) => {
   try {
+    const { categoryId } = req.query;
+
     const products = await prisma.product.findMany({
+      where: categoryId
+        ? {
+            categoryId,
+          }
+        : undefined,
       orderBy: {
         createdAt: "desc",
       },
@@ -190,6 +197,37 @@ export const deleteProduct = async (req, res) => {
     return res.status(200).json({
       message: "Product deleted successfully",
     });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
+// ================= GET ONE PRODUCT =================
+
+export const getProduct = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const product = await prisma.product.findUnique({
+      where: {
+        id,
+      },
+      include: {
+        category: true,
+      },
+    });
+
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found",
+      });
+    }
+
+    return res.status(200).json(product);
   } catch (error) {
     console.error(error);
 
