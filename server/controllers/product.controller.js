@@ -4,31 +4,50 @@ import prisma from "../prismaClient.js";
 
 export const getProducts = async (req, res) => {
   try {
-    const { categoryId, page = 1, limit = 10 } = req.query;
+    const { categoryId, search, page = 1, limit = 10, sort } = req.query;
+
     const skip = (Number(page) - 1) * Number(limit);
 
+    const order = req.query.order === "asc" ? "asc" : "desc";
+
+    const allowedSortFields = ["name", "price", "createdAt"];
+
     const total = await prisma.product.count({
-      where: categoryId
-        ? {
-            categoryId,
-          }
-        : undefined,
+      where: {
+        ...(categoryId && { categoryId }),
+
+        ...(search && {
+          name: {
+            contains: search,
+          },
+        }),
+      },
     });
+
     const totalPages = Math.ceil(total / Number(limit));
 
     const products = await prisma.product.findMany({
-      where: categoryId
-        ? {
-            categoryId,
-          }
-        : undefined,
+      where: {
+        ...(categoryId && { categoryId }),
+
+        ...(search && {
+          name: {
+            contains: search,
+          },
+        }),
+      },
 
       skip,
       take: Number(limit),
 
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy:
+        sort && allowedSortFields.includes(sort)
+          ? {
+              [sort]: order,
+            }
+          : {
+              createdAt: "desc",
+            },
 
       include: {
         category: true,
@@ -95,6 +114,7 @@ export const createProduct = async (req, res) => {
         image,
         categoryId,
       },
+
       include: {
         category: true,
       },
@@ -115,6 +135,7 @@ export const createProduct = async (req, res) => {
 export const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
+
     const { name, description, price, image, categoryId } = req.body;
 
     const existingProduct = await prisma.product.findUnique({
@@ -159,23 +180,29 @@ export const updateProduct = async (req, res) => {
       where: {
         id,
       },
+
       data: {
         ...(name !== undefined && {
           name: name.trim(),
         }),
+
         ...(description !== undefined && {
           description,
         }),
+
         ...(price !== undefined && {
           price,
         }),
+
         ...(image !== undefined && {
           image,
         }),
+
         ...(categoryId !== undefined && {
           categoryId,
         }),
       },
+
       include: {
         category: true,
       },
@@ -237,6 +264,7 @@ export const getProduct = async (req, res) => {
       where: {
         id,
       },
+
       include: {
         category: true,
       },
