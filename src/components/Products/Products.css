@@ -24,6 +24,34 @@
   margin: 0 auto 60px;
 }
 
+.products-categories {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.products-categories button {
+  padding: 10px 22px;
+  border: 1px solid #2e7d32;
+  border-radius: 25px;
+  background: white;
+  color: #2e7d32;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.products-categories button:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+.products-categories button.active {
+  background: #2e7d32;
+  color: white;
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
