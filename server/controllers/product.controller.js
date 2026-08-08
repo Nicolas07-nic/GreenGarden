@@ -4,7 +4,17 @@ import prisma from "../prismaClient.js";
 
 export const getProducts = async (req, res) => {
   try {
-    const { categoryId } = req.query;
+    const { categoryId, page = 1, limit = 10 } = req.query;
+    const skip = (Number(page) - 1) * Number(limit);
+
+    const total = await prisma.product.count({
+      where: categoryId
+        ? {
+            categoryId,
+          }
+        : undefined,
+    });
+    const totalPages = Math.ceil(total / Number(limit));
 
     const products = await prisma.product.findMany({
       where: categoryId
@@ -12,15 +22,26 @@ export const getProducts = async (req, res) => {
             categoryId,
           }
         : undefined,
+
+      skip,
+      take: Number(limit),
+
       orderBy: {
         createdAt: "desc",
       },
+
       include: {
         category: true,
       },
     });
 
-    return res.json(products);
+    return res.json({
+      products,
+      page: Number(page),
+      limit: Number(limit),
+      total,
+      totalPages,
+    });
   } catch (error) {
     console.error(error);
 
