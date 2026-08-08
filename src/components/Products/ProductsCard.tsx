@@ -17,16 +17,10 @@ function ProductsCard({
 }: ProductsCardProps) {
   return (
     <div className="product-card">
-      <img
-        className="product-image"
-        src={image}
-        alt={name}
-      />
+      <img src={image} alt={name} className="product-image" />
 
       <div className="product-content">
-        <span className="product-category">
-          {category}
-        </span>
+        <span className="product-category">{category}</span>
 
         <h3>{name}</h3>
 
@@ -35,9 +29,7 @@ function ProductsCard({
           <span>⭐ {rating}</span>
         </div>
 
-        <button className="add-button">
-          Add to Cart
-        </button>
+        <button className="add-button">Add to Cart</button>
       </div>
     </div>
   );
